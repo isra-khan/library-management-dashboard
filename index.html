@@ -346,6 +346,29 @@
     </form>
   </dialog>
 
+  <dialog id="viewDialog" class="book-dialog view-dialog">
+    <form id="viewDialogForm">
+      <header class="dialog-header">
+        <div>
+          <p class="section-kicker">Book details</p>
+          <h2>View book</h2>
+        </div>
+      </header>
+
+      <div class="view-details">
+        <p><span>Title</span><strong id="viewTitle"></strong></p>
+        <p><span>Author</span><strong id="viewAuthor"></strong></p>
+        <p><span>Category</span><strong id="viewCategory"></strong></p>
+        <p><span>Published year</span><strong id="viewPublishedYear"></strong></p>
+        <p><span>Available</span><strong id="viewAvailable"></strong></p>
+      </div>
+
+      <footer class="dialog-actions">
+        <button type="button" id="cancelViewDialog" class="dialog-cancel">Cancel</button>
+      </footer>
+    </form>
+  </dialog>
+
   <dialog id="bookDialog" class="book-dialog">
     <form id="bookDialogForm">
       <header class="dialog-header">
@@ -438,6 +461,12 @@
     const deleteBookId = document.getElementById("deleteBookId");
     const deleteBookTitle = document.getElementById("deleteBookTitle");
     const deleteDialogStatus = document.getElementById("deleteDialogStatus");
+    const viewDialog = document.getElementById("viewDialog");
+    const viewTitle = document.getElementById("viewTitle");
+    const viewAuthor = document.getElementById("viewAuthor");
+    const viewCategory = document.getElementById("viewCategory");
+    const viewPublishedYear = document.getElementById("viewPublishedYear");
+    const viewAvailable = document.getElementById("viewAvailable");
     const titleSearch = document.getElementById("titleSearch");
     const idSearch = document.getElementById("idSearch");
     const searchButton = document.getElementById("searchButton");
@@ -558,6 +587,21 @@
     accountDialog.addEventListener("click", (event) => {
       if (event.target === accountDialog) {
         closeAccountDialog();
+      }
+    });
+
+    function closeViewDialog() {
+      viewDialog.close();
+    }
+
+    document.getElementById("cancelViewDialog").addEventListener(
+      "click",
+      closeViewDialog
+    );
+
+    viewDialog.addEventListener("click", (event) => {
+      if (event.target === viewDialog) {
+        closeViewDialog();
       }
     });
 
@@ -707,7 +751,7 @@
       }
 
       try {
-        const result = await requestJson(`/api/books/${id}`, {
+        await requestJson(`/api/books/${id}`, {
           method,
           headers: {
             "Content-Type": "application/json"
@@ -715,9 +759,8 @@
           body: JSON.stringify(body)
         });
 
-        setDialogStatus(result.message, true);
-        dialogSubmit.textContent = "Close";
         await loadBooks();
+        closeBookDialog();
       } catch (error) {
         setDialogStatus(error.message);
       }
@@ -932,13 +975,12 @@
           const result = await requestJson(`/api/books/${id}`);
           const book = result.data;
 
-          window.alert([
-            `Title: ${book.title}`,
-            `Author: ${book.author}`,
-            `Category: ${book.category}`,
-            `Published year: ${book.publishedYear}`,
-            `Available: ${book.available}`
-          ].join("\n"));
+          viewTitle.textContent = book.title;
+          viewAuthor.textContent = book.author;
+          viewCategory.textContent = book.category;
+          viewPublishedYear.textContent = book.publishedYear;
+          viewAvailable.textContent = book.available ? "Yes" : "No";
+          viewDialog.showModal();
           return;
         }
 

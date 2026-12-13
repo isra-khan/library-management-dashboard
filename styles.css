@@ -649,6 +649,21 @@ form input, form select {
 }
 .account-details strong { font-size: 16px; }
 .account-details span { color: var(--muted); }
+.view-details {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: grid;
+  gap: 0;
+  overflow: hidden;
+}
+.view-details p {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 120px 1fr;
+  padding: 11px 12px;
+}
+.view-details p + p { border-top: 1px solid var(--line); }
+.view-details span { color: var(--muted); }
 
 .operation-list { display: grid; padding: 5px 17px 13px; }
 .operation-item {
