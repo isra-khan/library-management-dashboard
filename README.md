@@ -151,3 +151,9 @@ git push -u origin main
 - Keep `.env` out of Git.
 - Use a long, random `JWT_SECRET`.
 - Do not expose MongoDB credentials or JWT secrets in frontend code.
+
+
+
+https://github.com/user-attachments/assets/3f5129f2-7671-4573-8d4f-e6a1b6823e55
+
+
